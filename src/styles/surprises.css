@@ -91,3 +91,73 @@
 body.celebrating .site-header, body.celebrating .journey-line { visibility:hidden; }
 body.celebrating .traveller { z-index:37; }
 .instant-camera { scroll-margin-top: 5rem; }
+
+/* Phone layouts, including short landscape windows and large text. */
+.gift-curtain {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  justify-content: safe center;
+  padding-block: 1.25rem;
+}
+.gift-card, .wrap-hint { flex-shrink: 0; }
+.letter-modal {
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html:has(.modal-backdrop.is-open) { overflow: hidden; }
+.section-inner > *, .wheel-layout > *, .section-heading-stack { min-width: 0; }
+.envelopes-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%,260px),1fr)); }
+@media (max-width: 600px) {
+  :root { --page-margin: clamp(1rem,5vw,1.25rem); }
+  .hero-center-wish { width: 100%; padding: 1.75rem 0; gap: 1rem; }
+  .hero-center-wish h2 { font-size: clamp(2.3rem,11.4vw,3.5rem); }
+  .hero-top-meta .micro-label, .story-topbar .micro-label { font-size: .64rem; letter-spacing: .08em; }
+  .hero-actions { gap: .65rem; }
+  .site-header { padding: .7rem var(--page-margin); }
+  .header-pill { padding: .1rem .9rem; gap: .7rem; }
+  .sound-btn, .site-monogram, .beat-dot, .modal-close { min-height: 44px; }
+  .site-monogram { display: grid; place-items: center; }
+  .modal-close { width: 44px; top: .6rem; right: .6rem; }
+  .letter-modal { padding: 2.6rem 1.25rem 1.5rem; gap: .85rem; }
+  .letter-modal .body-lg { font-size: .95rem; }
+  .chapter-story { padding-top: 5rem; }
+  .wheel-layout { grid-template-columns: minmax(0,1fr); }
+  .wheel-result-card { padding: 1.6rem; }
+  .wheel-result-card h3 { overflow-wrap: anywhere; }
+  .photo-booth { padding-block: .75rem; }
+  .bunting { top: 0; }
+  .cake-actions { display: grid; width: min(100%,21rem); }
+  .cake-illustration { max-width: 100%; }
+  .candle::after { content: ''; position: absolute; inset: -10px -14px; }
+  .garden { padding-top: 4rem; }
+  .garden h2 { font-size: clamp(2.25rem,11vw,3.25rem); }
+  .site-footer { justify-content: center; text-align: center; }
+}
+@media (max-width: 360px), (max-height: 600px) {
+  .gift-card { padding: 1.5rem 1.25rem; gap: .75rem; }
+  .unwrap-btn { padding: .85rem 1rem; }
+  .wrap-hint { margin-top: 1rem; }
+  .gift-bow { height: 34px; }
+  .flip-face { padding: 1.4rem; }
+  .header-pill { gap: .5rem; padding-inline: .7rem; }
+  .chapter-hero { padding-block: 4.5rem 1.5rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .gift-curtain { justify-content: flex-start; }
+  .gift-card { padding: 1rem 1.5rem; gap: .4rem; }
+  .gift-bow, .wrap-hint { display: none; }
+  .chapter-story { gap: 2rem; }
+  .fresh-print img { aspect-ratio: 1; }
+  .print-viewer img { max-height: 58svh; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .instant-camera { width: min(100%, 320px, 39svh); scroll-margin-top: 4.5rem; }
+  .fresh-print figcaption { font-size: clamp(1rem, 5cqw, 1.2rem); }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .gift-curtain { justify-content: safe center; }
+  .instant-camera { width: min(100%, 250px); }
+  .photo-booth { gap: 1.5rem; }
+  .booth-copy { max-width: min(19rem, 42vw); }
+}
