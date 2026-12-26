@@ -1,0 +1,93 @@
+/* Instant camera */
+.photo-booth {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center;
+  gap: 2rem clamp(2rem, 8vw, 8rem); padding: 2rem 0; text-align: center;
+}
+.booth-copy { max-width: 21rem; align-self: center; }
+.booth-copy span { color: #f2c798; }
+.booth-copy h3 { margin: .6rem 0; color: #fff6e9; }
+.booth-copy em { color: #f3b7aa; }
+.booth-copy p { font-size: .94rem; color: #eadad9; }
+.instant-camera { width: min(100%, 320px); container-type: inline-size; }
+#shutter {
+  width: 100%; display: block; position: relative; z-index: 1;
+  filter: drop-shadow(0 12px 14px #11071266);
+}
+.camera-face {
+  position: relative; display: block; margin-inline: 3%; height: 49cqw;
+  border-radius: 8cqw 8cqw 2cqw 2cqw;
+  background: linear-gradient(90deg, transparent 43%, #b34b48 43% 46%, #eda552 46% 49%, #f4d786 49% 52%, #609b93 52% 55%, #60698a 55% 58%, transparent 58%),
+    linear-gradient(#fff9ea, #e7d4b8);
+  box-shadow: inset 0 4px #fff9ec, inset 0 -5px 8px #aa8369;
+}
+.camera-face > * { position: absolute; }
+.flash-unit {
+  left: 8%; top: 11%; width: 25%; height: 22%; border-radius: 5px;
+  background: repeating-linear-gradient(90deg,#fffdf0 0 2px,#dad4c8 2px 4px);
+  border: 4px solid #423438; box-shadow: 0 2px 0 white;
+}
+.viewfinder {
+  right: 9%; top: 10%; width: 17%; height: 24%; border-radius: 5px;
+  background: linear-gradient(145deg,#9fb1b2,#1c1821 45%); border: 5px solid #43383a;
+}
+.shutter-key {
+  width: 14cqw; aspect-ratio: 1; left: 12%; bottom: 19%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 23%,#ff967b,#dd392a 60%,#96291f);
+  box-shadow: 0 3px #892621,0 1px 0 5px #513732,0 6px 5px #8c6249;
+}
+#shutter:active .shutter-key { translate: 0 3px; }
+.lens {
+  top: 18%; left: 50%; translate: -50% 0; width: 36cqw; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 31%,#fffe 0 3%,transparent 5%),
+    radial-gradient(circle at 62% 63%,#ae97cc 0 2%,transparent 7%),
+    radial-gradient(#161321 25%,#39535f 38%,#141321 47%,#353037 49% 53%,#15131b 54% 62%,#50474a 64%,#1c1720 70%);
+  box-shadow: 0 0 0 3px #af9780, 0 0 0 6px #372e31, 0 9px 12px #30121c88;
+}
+.camera-brand { right: 7%; bottom: 19%; color: #503939; font: italic bold 6cqw/ .8 Georgia,serif; }
+.camera-brand small { font: 3cqw var(--font-body); letter-spacing: .1em; }
+.camera-base {
+  display: block; position: relative; height: 19cqw; border-radius: 4cqw;
+  background: linear-gradient(#594447, #30252a 24%, #19151d 29%, #413339 88%, #211820);
+  border-bottom: 3px solid #110d12;
+}
+.camera-base::after {
+  content:''; position:absolute; inset:auto 8% 3cqw; height: 3cqw;
+  border-radius: 5px; background:#0d0a0e; box-shadow: 0 1px #857074;
+}
+#film-count { display:block; padding-top: 6cqw; font: 3.4cqw monospace; color:#ffe0ac; }
+.print-tray { display:grid; grid-template-rows:0fr; overflow:clip; transition:grid-template-rows 1.25s ease; }
+.has-print .print-tray { grid-template-rows:1fr; }
+.fresh-print {
+  min-height:0; width:77%; margin:auto; background:#fffaf1; color:#673b40;
+  translate: 0 -105%; box-shadow:0 12px 22px #12081360;
+}
+.has-print .fresh-print { translate:0; }
+.fresh-print img { width:91%; margin:5% auto 0; aspect-ratio: 4/5; object-fit:cover; }
+.fresh-print figcaption {
+  display:grid; place-items:center; min-height:4.5rem; padding:.6rem;
+  font: italic 1.25rem/1.12 'Segoe Print','Bradley Hand',var(--font-display);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .printing .flash-unit { animation: snap .45s ease-out; }
+  .printing .fresh-print { animation: eject 1.35s ease; }
+  .printing img { animation: develop 3s ease; }
+  .printing figcaption { animation: ink 3.5s ease; }
+  @keyframes snap { 20% { background:white; box-shadow:0 0 60px 36px #fffacc; } }
+  @keyframes eject { from { translate:0 -105%; } }
+  @keyframes develop { 0%,34% {opacity:0;filter:grayscale(1) brightness(2);} 68% {opacity:.75;filter:grayscale(.7);} }
+  @keyframes ink { 0%,72% { opacity:0; } }
+}
+@media (prefers-reduced-motion:reduce) { .print-tray {transition:none;} }
+
+/* The butterfly flies above the night sky. */
+.finale { position:fixed; inset:0; z-index:35; color:#ffefcc; background:radial-gradient(ellipse at bottom,#472240,#110d20 76%); }
+.finale canvas { width:100%; height:100%; display:block; }
+.heart-note {
+  position:absolute; top:46%; left:50%; translate:-50% -50%; text-align:center;
+  font: min(6vw,7vh,4rem)/1.05 var(--font-display); text-shadow:0 0 25px #ffbc6566;
+}
+.heart-note em { font-size:1.45em; }
+.finale button { position:absolute; bottom:5%; right:5%; padding:1rem; color:#ffebcc; }
+body.celebrating .site-header, body.celebrating .journey-line { visibility:hidden; }
+body.celebrating .traveller { z-index:37; }
+.instant-camera { scroll-margin-top: 5rem; }
